@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Portal - Student & Warden Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- General Setup & Variables --- */
+        :root {
+            --primary-color: #3F51B5; /* Indigo/Admin Color */
+            --student-color: #4CAF50; /* Green/Student Color */
+            --accent-color: #FFC107; /* Amber Accent */
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-color: #333;
+            --light-text: #f4f4f4;
+            --info-panel-gradient: linear-gradient(135deg, #3F51B5 0%, #5C6BC0 100%); 
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            
+            /* --- UPDATED HOSTEL BUNKS BACKGROUND IMAGE --- */
+            background: url('https://images.unsplash.com/photo-1549488344-93ad7a29037c?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&v=final') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        /* Dark overlay for readability - Lighter for Glass effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.2); /* Lighter 20% dark overlay */
+            z-index: 1;
+        }
+
+        /* --- Main Content Layout - GLASS EFFECT APPLIED --- */
+        .hms-wrapper {
+            z-index: 2;
+            display: flex;
+            width: 90%;
+            max-width: 1100px;
+            min-height: 600px;
+            
+            /* GLASSMORPHISM */
+            background: rgba(255, 255, 255, 0.15); /* Semi-transparent */
+            backdrop-filter: blur(10px); /* The magic blur effect */
+            border: 1px solid rgba(255, 255, 255, 0.2); /* Light border */
+
+            border-radius: 20px; /* Slightly rounder */
+            overflow: hidden;
+            /* Deep, modern shadow */
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 
+                        inset 0 0 10px rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- Marketing/Hostel Info Column (Gradient Applied) --- */
+        .info-panel {
+            flex: 1.2;
+            background: var(--info-panel-gradient); /* Use the subtle gradient */
+            padding: 40px;
+            color: var(--light-text);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .info-panel h1 {
+            color: var(--light-text); /* Now white/light text */
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            /* Accent underline for flair */
+            border-bottom: 3px solid var(--accent-color); 
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+        
+        .info-panel p {
+            font-size: 1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .info-panel h3 {
+            color: var(--light-text);
+            margin-bottom: 15px;
+        }
+        
+        .info-panel ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-panel ul li {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+        
+        .info-panel ul li::before {
+            content: '✔️'; /* Modern checkmark icon */
+            color: var(--accent-color);
+            margin-right: 10px;
+        }
+
+
+        /* --- Form Column (Transparent Background) --- */
+        .form-panel {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+            background-color: transparent; /* Makes content sit on the glass panel */
+        }
+
+        .form-panel h2 {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            font-size: 1.6rem;
+        }
+
+        /* --- Form Elements (Softer Edges) --- */
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px; /* Increased padding */
+            border: 1px solid #ddd;
+            border-radius: 10px; /* Softer radius */
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(63, 81, 181, 0.2); /* Clearer focus shadow */
+        }
+        
+        /* --- Buttons & Toggle (Hover Effects) --- */
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px; /* Softer radius */
+            cursor: pointer;
+            font-size: 1.05rem;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 10px;
+            transition: background-color 0.3s ease, transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #303f9f;
+            transform: translateY(-2px); /* Lift effect */
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Student Button Style */
+        .btn-student {
+            background-color: var(--student-color);
+        }
+        .btn-student:hover {
+            background-color: #388E3C;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .toggle-link {
+            display: block;
+            margin-top: 20px;
+            color: var(--primary-color);
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        
+        /* Role Selectors (Active lift effect) */
+        .role-selector {
+            margin-bottom: 25px;
+        }
+        .role-selector button {
+            background: none;
+            border: 1px solid #ddd;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #777;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* Smoother transition */
+        }
+        .role-selector button.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 10px rgba(63, 81, 181, 0.4); /* Lift effect for active tab */
+        }
+
+        /* Form visibility */
+        #signup-form, #warden-login {
+            display: none; 
+        }
+
+        /* --- Responsiveness for smaller screens --- */
+        @media (max-width: 850px) {
+            .hms-wrapper {
+                flex-direction: column;
+                max-width: 450px;
+                min-height: auto;
+                /* Adjust shadow for smaller mobile view */
+                box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4); 
+            }
+            .info-panel {
+                display: none; /* Hide info panel on mobile */
+            }
+            .form-panel {
+                padding: 30px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hms-wrapper">
+
+        <div class="info-panel">
+            <h1>Your Home Away From Home</h1>
+            <p>
+                Manage your life at the hostel seamlessly. From room services to fee payments, your portal is here.
+            </p>
+            <h3>Access Your Hostel Life:</h3>
+            <ul>
+                <li>Submit **Maintenance Requests** quickly.</li>
+                <li>Check **Fee Status** and make online payments.</li>
+                <li>View **Hostel Notices** and announcements.</li>
+                <li>Secure **Warden/Admin** area for management.</li>
+            </ul>
+        </div>
+
+        <div class="form-panel">
+
+            <div class="role-selector">
+                <button id="student-btn" class="active" onclick="showRole('student')">Student Portal</button>
+                <button id="warden-btn" onclick="showRole('warden')">Warden/Admin</button>
+            </div>
+            
+            <form id="student-login">
+                <h2>Student Login</h2>
+                <div class="form-group">
+                    <label for="s-name">Full Name</label>
+                    <input type="text" id="s-name" name="student_name" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="s-id">Student ID / Registration No.</label>
+                    <input type="text" id="s-id" name="student_id" required placeholder="H12345">
+                </div>
+                <div class="form-group">
+                    <label for="s-password">Password</label>
+                    <input type="password" id="s-password" name="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-primary btn-student">Login to Your Account</button>
+                <a href="#" class="toggle-link" onclick="toggleForm('signup')">New Student? Complete Signup/Registration</a>
+            </form>
+
+            <form id="warden-login">
+                <h2>Warden/Admin Login</h2>
+                <div class="form-group">
+                    <label for="w-username">Warden Username / Email</label>
+                    <input type="text" id="w-username" name="warden_username" required placeholder="warden_name">
+                </div>
+                <div class="form-group">
+                    <label for="w-password">Password</label>
+                    <input type="password" id="w-password" name="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-primary">Log In Securely</button>
+            </form>
+
+            <form id="signup-form">
+                <h2>New Student Registration</h2>
+                 <div class="form-group">
+                    <label for="signup-id">Student ID</label>
+                    <input type="text" id="signup-id" name="student_id" required placeholder="Your University ID">
+                </div>
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" name="name" required placeholder="As per records">
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Create Password</label>
+                    <input type="password" id="signup-password" name="password" required placeholder="Min. 8 characters">
+                </div>
+                <button type="submit" class="btn-primary btn-student">Finalize Registration</button>
+                <a href="#" class="toggle-link" onclick="toggleForm('login')">Already done? Go to Login</a>
+            </form>
+        </div>
+
+    </div>
+
+    <script>
+        // CRITICAL FUNCTION: Handles form submit, saves name, and redirects
+        document.getElementById('student-login').addEventListener('submit', function(event) {
+            // Stop the default browser submission
+            event.preventDefault(); 
+            
+            // Get the name entered by the user
+            const studentName = document.getElementById('s-name').value;
+            
+            // Save the name to the browser's local storage
+            localStorage.setItem('loggedInUserName', studentName);
+            
+            // Manually redirect the user to the home page
+            window.location.href = 'home.html';
+        });
+
+        // Function to toggle between login and signup (for the active role)
+        function toggleForm(formType) {
+            const studentLogin = document.getElementById('student-login');
+            const signupForm = document.getElementById('signup-form');
+            const wardenLogin = document.getElementById('warden-login');
+
+            // Ensure only student-related forms are affected when toggling
+            if (wardenLogin.style.display === 'block') return;
+
+            if (formType === 'signup') {
+                studentLogin.style.display = 'none';
+                signupForm.style.display = 'block';
+            } else if (formType === 'login') {
+                signupForm.style.display = 'none';
+                studentLogin.style.display = 'block';
+            }
+        }
+        
+        // Function to show the selected user role's form
+        function showRole(role) {
+            const studentLogin = document.getElementById('student-login');
+            const wardenLogin = document.getElementById('warden-login');
+            const signupForm = document.getElementById('signup-form');
+            const studentBtn = document.getElementById('student-btn');
+            const wardenBtn = document.getElementById('warden-btn');
+            // Select the toggle link within the form panel
+            const toggleLink = document.querySelector('.form-panel .toggle-link'); 
+
+            // Always hide signup when switching roles
+            signupForm.style.display = 'none';
+
+            // Remove active class from both buttons
+            studentBtn.classList.remove('active');
+            wardenBtn.classList.remove('active');
+
+            if (role === 'student') {
+                wardenLogin.style.display = 'none';
+                studentLogin.style.display = 'block';
+                studentBtn.classList.add('active');
+                toggleLink.style.display = 'block'; // Show signup link for students
+            } else if (role === 'warden') {
+                studentLogin.style.display = 'none';
+                wardenLogin.style.display = 'block';
+                wardenBtn.classList.add('active');
+                toggleLink.style.display = 'none'; // Hide signup link for wardens
+            }
+        }
+
+        // Initialize to ensure the correct form is shown when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            showRole('student');
+        });
+    </script>
+
+</body>
+</html>
